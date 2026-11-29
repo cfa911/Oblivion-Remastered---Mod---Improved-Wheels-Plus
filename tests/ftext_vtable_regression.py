@@ -1,7 +1,7 @@
 """reflect::TextSet must refuse an FText whose text object does not carry a vtable inside the game executable.
 
 A freed or garbage ITextData reaches a pure virtual slot ("Pure virtual function being called"), which ends the process
-and no __except can catch (KB docs/game-internals.md, RMI-022). The check reads the first qword under the AV guard and
+and no __except can catch (KB docs/reference/game-internals.md, RMI-022). The check reads the first qword under the AV guard and
 accepts it only inside the executable image. This compiles the real Reflect.cpp guard block and TextSet with stubs; the
 test executable plays the game's role as GetModuleHandleW(nullptr).
 """

@@ -3,7 +3,7 @@
 6: SpellByName walked the player's spell list with an unguarded range-for while the TES thread may change it; the other
    walks in the same file are fault-guarded. A broken node must read as "not found", not crash.
 7: A Magic row's InventoryIndex counts the spells the menu lists: the native rebuild skips spell types 1 (disease) and
-   4 (ability) (KB docs/inventory/magic-scroll-filter-2026-10-30.md, RVA 0x67767E1). Counting raw list positions put a
+   4 (ability) (KB docs/reference/inventory-magic-scroll-filter-2026-10-30.md, RVA 0x67767E1). Counting raw list positions put a
    custom spell's name on another spell once an ability sat before it. Membership (PlayerHasSpell) still counts every
    entry. The real helpers and SpellByName are compiled with stub game types.
 """

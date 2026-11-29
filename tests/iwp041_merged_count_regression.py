@@ -1,7 +1,7 @@
 """IWP-041: an item's held count is the base container's count plus the ExtraContainerChanges delta.
 
 Starting gear (the prison Sack Cloth Shirt) comes from the player's base record: its change entry carries count 0 while the
-game shows and uses one (native merged lookup RVA 0x663E080, KB docs/game-internals.md). Runs Inventory.cpp's real counting
+game shows and uses one (native merged lookup RVA 0x663E080, KB docs/reference/game-internals.md). Runs Inventory.cpp's real counting
 and name lookups against fake game lists.
 """
 import pathlib

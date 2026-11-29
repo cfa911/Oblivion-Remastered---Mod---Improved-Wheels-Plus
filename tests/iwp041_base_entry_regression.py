@@ -1,6 +1,6 @@
 """IWP-041: an item held only through the player's base record has no ExtraContainerChanges entry to carry an ExtraQuickKey.
 The wheel gives it one the way the game's own add/move/equip routines build entries (0x18 ItemChange with the object at +0x10 and
-count 0, linked by a list node; KB docs/reverse-engineering/native-hotkey-routines.md), once, on the TES thread; then the item keys
+count 0, linked by a list node; KB docs/reference/reverse-engineering-native-hotkey-routines.md), once, on the TES thread; then the item keys
 like any other. Runs Inventory.cpp's real SetKey / Keys / entry creation / QueueKeyed against fake lists. A not-carried item is
 warned about once, not every 100 ms.
 """

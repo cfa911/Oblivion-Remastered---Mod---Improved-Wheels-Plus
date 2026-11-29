@@ -1,7 +1,7 @@
 """The highlighted row must not survive its row being deselected or recycled (code review 2026-11-06, finding 3).
 
 Rows are recycled on scroll: every visible row gets BP_OnEntryReleased, then OnListItemObjectSet with another item
-(KB docs/game-internals.md, alchemy row events, build 1.512.105.0). A highlight kept from BP_OnItemSelectionChanged(true)
+(KB docs/reference/game-internals.md, alchemy row events, build 1.512.105.0). A highlight kept from BP_OnItemSelectionChanged(true)
 then points at a row now showing a different item, so assign/favourite/drop-block would act on the wrong item. The real
 rows::OnRow is compiled with stubs and fed the event sequences.
 """
