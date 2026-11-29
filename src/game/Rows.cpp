@@ -323,7 +323,7 @@ namespace rows
 		// is inline ({ item, next }); an empty list is a null item and a null next.
 		using SpellNode = RE::BSSimpleList<RE::SpellItem*>::Node;
 
-		// The Magic menu's rebuild skips spell types 1 (disease) and 4 (ability) (KB docs/inventory/magic-scroll-filter-2026-10-30.md,
+		// The Magic menu's rebuild skips spell types 1 (disease) and 4 (ability) (KB docs/reference/inventory-magic-scroll-filter-2026-10-30.md,
 		// RVA 0x67767E1): a row's InventoryIndex counts only the spells the menu lists. Called inside the guarded walks below.
 		bool InMagicMenuList(const RE::SpellItem* a_spell)
 		{
@@ -431,7 +431,7 @@ namespace rows
 		// A magic row's spell. The string-table key is the spell's full name in the game data; a spell the player made has no
 		// key, so the row's index decides (never its name: two spells may share one).
 
-		// Native Magic scroll list: KB docs/inventory/magic-scroll-filter-2026-10-30.md.
+		// Native Magic scroll list: KB docs/reference/inventory-magic-scroll-filter-2026-10-30.md.
 		// Nodes: next +0, payload* +0x10. Payload: ItemChange* +0, exact Magic row index +8.
 		std::uint32_t ScrollAtIndexGuarded(const std::uintptr_t* a_head, int a_index)
 		{

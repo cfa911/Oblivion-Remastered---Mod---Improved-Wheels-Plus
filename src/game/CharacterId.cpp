@@ -1,5 +1,5 @@
 // The save's CharacterId (the GUID saves_meta.sav keeps per save), read from the game: VSaveLoadMenuViewModel::
-// GetCurrentPlayerCharacterId (member, FGuid return, one live instance in gameplay - proven 2026-11-06, KB docs/game-internals.md
+// GetCurrentPlayerCharacterId (member, FGuid return, one live instance in gameplay - proven 2026-11-06, KB docs/reference/game-internals.md
 // "CharacterId at runtime"). The wheel files are keyed on it (IWP-039): PlayerCharacter::characterSeed changed between launches
 // for one character on a player's machine, so "<name> #<seed>" lost that character's wheels.
 #include "game/Inventory.h"

@@ -66,7 +66,7 @@ namespace inventory
 
 		// IWP-041: the game holds the player's base container count plus the change entry's count (a delta). Starting gear such as
 		// the prison clothes carries a change entry with count 0 while one is held. Native merged lookup RVA 0x663E080 (KB
-		// docs/game-internals.md "An item's count = base container count + ItemChange::count"): objectList at TESContainer +0x10,
+		// docs/reference/game-internals.md "An item's count = base container count + ItemChange::count"): objectList at TESContainer +0x10,
 		// ContainerObject count +0x0 and form +0x8, a negative count read by its magnitude.
 		int BaseCountGuarded(std::uint32_t a_formID)
 		{
@@ -98,7 +98,7 @@ namespace inventory
 		}
 
 		// the object pointer the player's base record holds for a form (nullptr = none). The typed LookupByID<TESBoundObject> is null
-		// for clothing (diagnostic trace 2026-11-06, KB docs/game-internals.md); the game's merged lookup copies this very pointer.
+		// for clothing (diagnostic trace 2026-11-06, KB docs/reference/game-internals.md); the game's merged lookup copies this very pointer.
 		RE::TESBoundObject* BaseObjectGuarded(std::uint32_t a_formID)
 		{
 			struct BaseEntry
@@ -175,7 +175,7 @@ namespace inventory
 
 		// IWP-041: an item held only through the base record has no change entry to carry an ExtraQuickKey. It gets the entry the game's
 		// own add/move/equip routines build inline (0x18 ItemChange: extraData +0, count +8, object +0x10; list node { item, next };
-		// KB docs/reverse-engineering/native-hotkey-routines.md), with count 0 because the base record already holds it - the game still
+		// KB docs/reference/reverse-engineering-native-hotkey-routines.md), with count 0 because the base record already holds it - the game still
 		// counts the same number. Appended at the end of the player's list. TES thread only.
 		bool AppendEntryGuarded(RE::BSSimpleList<RE::ItemChange*>* a_items, RE::TESBoundObject* a_object)
 		{
@@ -636,7 +636,7 @@ namespace inventory
 		}
 	}
 
-	// The game's own way (docs/reverse-engineering/native-hotkey-routines.md, proven in game 2026-10-21): the item-key removal its hotkey
+	// The game's own way (docs/reference/reverse-engineering-native-hotkey-routines.md, proven in game 2026-10-21): the item-key removal its hotkey
 	// setter uses for every keyed item (id 407660, RVA 0x66471E0), then the clear-all of the eight hotkey lists (id 409811, RVA 0x6725EE0,
 	// called by the world unload). The lists hold the spells too, which no item key reaches. TES thread only.
 	bool ClearAllNativeKeys()
